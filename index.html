@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U-BOAT ARCHIV ATLANTIK</title>
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- PORTADA INICIAL (SPLASH SCREEN) -->
+  <section id="splashScreen" class="splash-screen">
+    <div class="splash-overlay"></div>
+    <div class="splash-content">
+      <div class="splash-pill">ARCHIVE • ATLANTIC • 1943</div>
+      <h1 class="splash-title">U-BOAT<br>ARCHIVE</h1>
+      <button id="btnEnterApp" class="btn-gold-box">ENTRAR</button>
+      <div class="splash-footer">ATLANTIC 1943 • TYPE VIIC • STORM PATROL</div>
+    </div>
+  </section>
+
+  <!-- APLICACIÓ PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-badge">U7</div>
+        <div class="brand-info">
+          <div class="brand-name" id="appMainTitle">U-BOAT ARCHIV</div>
+          <div class="brand-sub" id="appSubTitle">KRIEGSMARINE • ARXIU NAVAL • CATALÀ</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnToggleEdit" class="icon-pill-btn" title="Activar/Desactivar Mode Edició">
+          <span id="eyeIcon">👁️</span> <span id="editModeLabel" class="hide-mobile">LECTURA</span>
+        </button>
+        <button id="btnSonarTop" class="pill-btn">
+          <span class="dot-gold"></span> SONAR
+        </button>
+        <button id="btnRotlicht" class="pill-btn pill-rotlicht">
+          <span class="dot-red"></span> <span id="rotlichtLabel">ROTLICHT</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- COS PRINCIPAL (SIDEBAR + CONTINGUT) -->
+    <div class="workspace">
+      <!-- MENÚ LATERAL -->
+      <aside class="sidebar" id="sidebar">
+        <div id="editSidebarTop" class="sidebar-edit-box hidden">
+          <button id="btnAddSection" class="btn-gold-full">+ AFEGIR SECCIÓ NOVA</button>
+          <p class="edit-hint">Mode edició actiu: clica qualsevol text, títol o foto per modificar-lo. Guardat il·limitat a IndexedDB.</p>
+        </div>
+
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+        <div id="editSidebarBottom" class="sidebar-edit-box sidebar-edit-bottom hidden">
+          <div class="edit-box-title">ARXIU LOCAL • INDEXEDDB</div>
+          <button id="btnExportJson" class="btn-gold-full">⬇ EXPORTAR TOT JSON</button>
+          <label class="btn-outline-full file-btn">
+            ⬆ IMPORTAR TOT JSON
+            <input type="file" id="inputImportJson" accept=".json" hidden />
+          </label>
+          <button id="btnResetDb" class="btn-danger-full">↺ RESTAURAR VALORS INICIALS</button>
+        </div>
+      </aside>
+
+      <!-- ÀREA DE CONTINGUT DINÀMIC -->
+      <main id="mainContent" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- MODAL D'EDITOR INDIVIDUAL DE FOTOS -->
+  <div id="photoEditorModal" class="photo-modal hidden">
+    <div class="photo-modal-header">
+      <div class="photo-modal-title">✎ EDICIÓ FOTO INDIVIDUAL • PREVIEW FITXA REAL</div>
+      <div class="photo-modal-sub">Canvis aïllats només per a aquesta imatge</div>
+    </div>
+
+    <div class="photo-modal-body">
+      <div class="photo-preview-stage">
+        <div class="preview-caption">PREVIEW FITXA • MIDA REAL</div>
+        <div id="photoPreviewCard" class="card preview-mock-card">
+          <div id="photoPreviewWrap" class="card-img-wrap">
+            <img id="photoPreviewImg" src="" alt="Preview" />
+          </div>
+          <div class="card-body">
+            <h3 id="photoPreviewTitle" class="card-title">Títol de la fitxa</h3>
+            <p class="card-desc">Previsualització real de com es veurà la fotografia dins la fitxa. L'alçada, l'ajust i l'enquadrament només afecten aquest registre.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="photo-controls-panel">
+        <div class="controls-title">CONTROLS MIDA INDIVIDUAL</div>
+        <p class="controls-desc">Puja una nova imatge des del teu dispositiu i ajusta'n l'alçada i l'enquadrament sense afectar la resta de fitxes.</p>
+
+        <label class="btn-gold-full file-btn" style="margin-bottom: 14px;">
+          📁 SELECCIONAR NOVA FOTO
+          <input type="file" id="photoFileInput" accept="image/*" hidden />
+        </label>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="photoHeightSlider">MIDA ALÇADA FOTO:</label>
+            <span id="photoHeightVal" class="gold-val">220px</span>
+          </div>
+          <input type="range" id="photoHeightSlider" min="100" max="520" value="220" />
+          <div class="preset-btns">
+            <button type="button" class="btn-preset" data-h="160">160px PETITA</button>
+            <button type="button" class="btn-preset" data-h="220">220px DEFECTE</button>
+            <button type="button" class="btn-preset" data-h="340">340px GRAN</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="photoFitSelect">OBJECT-FIT:</label>
+          <select id="photoFitSelect" class="naval-select">
+            <option value="cover">cover (omple, retalla)</option>
+            <option value="contain">contain (sencera, sense retallar)</option>
+            <option value="fill">fill (estira al marc)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="photoPosSelect">POSICIÓ ENQUADRAMENT:</label>
+          <select id="photoPosSelect" class="naval-select">
+            <option value="center center">Centre (center)</option>
+            <option value="top center">Dalt / Cap (top)</option>
+            <option value="bottom center">Baix (bottom)</option>
+            <option value="left center">Esquerra (left)</option>
+            <option value="right center">Dreta (right)</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnCancelPhoto" class="btn-outline-half">✕ CANCEL·LAR</button>
+          <button id="btnSavePhoto" class="btn-gold-half">✓ FET - GUARDAR</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- VISOR AMPLIAT DE FOTO (LIGHTBOX LECTURA) -->
+  <div id="lightboxModal" class="lightbox-modal hidden">
+    <button id="btnCloseLightbox" class="btn-gold-box lightbox-close">✕ TANCAR IMATGE</button>
+    <img id="lightboxImg" src="" alt="Ampliada" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
