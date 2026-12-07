@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uboat-archiv-v8-cache';
+const CACHE_NAME = 'uboat-archiv-v9-cache';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const ASSETS = [
   './data.js',
   './app.js',
   './manifest.json',
-  './icon.png'
+  './icon.png',
   './portada.jpg'
 ];
 
