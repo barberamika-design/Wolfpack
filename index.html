@@ -2,163 +2,1207 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>U-BOAT ARCHIV ATLANTIK</title>
-  <meta name="theme-color" content="#0a1628" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <title>STAY ZONE</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --card: #121216;
+      --card-elevated: #18181d;
+      --border: #26262c;
+      --red: #e11d48;
+      --red-dark: #881337;
+      --red-glow: rgba(225, 29, 72, 0.5);
+      --text: #fafafa;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 155px; overflow-x: hidden; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: rgba(8,8,10,0.94); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 2.5px; font-size: 1.15rem; }
+    .compass-badge { width: 28px; height: 28px; border: 2px solid var(--red); border-radius: 50%; display: grid; place-items: center; color: var(--red); font-size: 14px; box-shadow: 0 0 12px var(--red-glow); }
+
+    /* Banner Gira RUN IT */
+    .hero { margin-top: 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: radial-gradient(circle at top right, #4c0519 0%, #121216 65%); padding: 20px; position: relative; }
+    .hero-tag { display: inline-block; background: var(--red); color: white; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; margin-bottom: 8px; }
+    .hero h1 { font-size: 2rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; line-height: 1.05; }
+    .hero h1 span { color: var(--red); text-shadow: 0 0 18px var(--red-glow); }
+    .cities { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; color: var(--muted); }
+    .cities .active { color: var(--red); text-shadow: 0 0 8px var(--red-glow); }
+
+    /* Seccions */
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 12px; font-size: 0.8rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+    .live-badge { color: var(--red); display: flex; align-items: center; gap: 5px; font-size: 0.72rem; }
+    .dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+    /* Carrusel 8 Membres + Icona SKZ */
+    .members-scroll { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .members-scroll::-webkit-scrollbar { display: none; }
+    .member-card { flex: 0 0 76px; text-align: center; cursor: pointer; }
+    .avatar-ring { width: 68px; height: 68px; margin: 0 auto 6px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--red), #4c0519); box-shadow: 0 0 14px rgba(225,29,72,0.3); transition: transform 0.2s; }
+    .avatar-ring.skz-special { background: linear-gradient(135deg, #ffffff, var(--red)); box-shadow: 0 0 18px rgba(225,29,72,0.6); }
+    .member-card:active .avatar-ring { transform: scale(0.92); }
+    .avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #1e1e24; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; color: white; border: 2px solid var(--bg); overflow: hidden; position: relative; }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .member-name { font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .member-sub { font-size: 0.6rem; color: var(--red); font-weight: 700; }
+
+    /* Targeta Nachimbong a Home */
+    .nachimbong-card { background: linear-gradient(135deg, #18181d 0%, #0e0e11 100%); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; margin-top: 12px; position: relative; overflow: hidden; }
+    .nachimbong-card:active { border-color: var(--red); }
+    .ls-mini-graphic { width: 64px; height: 86px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ls-mini-globe { width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); background: radial-gradient(circle, rgba(225,29,72,0.45) 0%, rgba(10,10,12,0.9) 75%); display: grid; place-items: center; box-shadow: 0 0 18px var(--red-glow); position: relative; }
+    .ls-mini-ring { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--red); display: grid; place-items: center; box-shadow: 0 0 10px var(--red); }
+    .ls-mini-needle { width: 6px; height: 28px; background: var(--red); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+    .ls-mini-handle { width: 14px; height: 26px; background: linear-gradient(90deg, #18181b, #3f3f46, #18181b); border-radius: 2px 2px 5px 5px; margin-top: -2px; }
+    .ls-specs { flex: 1; font-size: 0.72rem; }
+    .ls-specs h3 { font-size: 0.88rem; letter-spacing: 0.5px; margin-bottom: 3px; color: white; }
+    .ls-specs .conn { color: var(--muted); font-size: 0.68rem; margin-bottom: 8px; font-family: monospace; }
+    .ls-spec-row { display: flex; justify-content: space-between; max-width: 190px; margin-bottom: 2px; font-family: monospace; font-size: 0.7rem; }
+    .ls-spec-row span:first-child { color: var(--muted); }
+    .ls-spec-row span:last-child { color: var(--red); font-weight: 700; }
+    .ls-arrow { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Mosaic d'Àlbums */
+    .album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+    @media (min-width: 650px) { .album-grid { grid-template-columns: repeat(4, 1fr); } }
+    .album-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s; }
+    .album-tile:active { transform: scale(0.96); border-color: var(--red); }
+    .album-art-box { width: 100%; aspect-ratio: 1 / 1; background: linear-gradient(135deg, #271018, #141418); display: grid; place-items: center; overflow: hidden; position: relative; }
+    .album-art-box img { width: 100%; height: 100%; object-fit: cover; }
+    .album-fallback-icon { font-size: 2.5rem; color: var(--red); opacity: 0.8; }
+    .album-meta { padding: 10px; }
+    .album-name { font-size: 0.82rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .album-count { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* Llista de cançons dins un àlbum */
+    .track-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: 8px; }
+    .track-item:hover, .track-item.playing { background: rgba(225, 29, 72, 0.15); color: var(--red); }
+    .track-title { font-size: 0.86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 85%; }
+
+    /* Pantalla Completa Nachimbong Realista */
+    .ls-stage { height: 58vh; border-radius: 20px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1c080e 0%, #050507 75%); position: relative; overflow: hidden; }
+    .nachimbong-full { display: flex; flex-direction: column; align-items: center; }
+    .nb-globe { width: 200px; height: 200px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.25); background: radial-gradient(circle, rgba(225,29,72,0.28) 0%, rgba(10,10,14,0.85) 75%); display: grid; place-items: center; box-shadow: 0 0 50px var(--red-glow), inset 0 0 25px rgba(255,255,255,0.1); position: relative; transition: all 0.25s; }
+    .nb-ring { width: 145px; height: 145px; border-radius: 50%; border: 8px solid var(--red); display: grid; place-items: center; box-shadow: 0 0 30px var(--red), inset 0 0 20px var(--red); transition: all 0.25s; }
+    .nb-needle { width: 20px; height: 115px; background: var(--red); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); box-shadow: 0 0 18px white; animation: spinCompass 8s linear infinite; }
+    .nb-neck { width: 46px; height: 18px; background: #27272a; border-radius: 4px; margin-top: -4px; border-top: 2px solid var(--red); }
+    .nb-handle { width: 38px; height: 115px; background: linear-gradient(90deg, #09090b 0%, #27272a 45%, #09090b 100%); border-radius: 4px 4px 12px 12px; border: 1px solid #3f3f46; display: flex; justify-content: center; padding-top: 18px; }
+    .nb-power-btn { width: 14px; height: 22px; border-radius: 7px; background: #18181b; border: 1px solid var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .strobe .nb-globe { animation: strobeAnim 0.22s infinite alternate; }
+    .heartbeat .nb-globe { animation: beatAnim 1.1s infinite; }
+
+    /* Botons i Cards generals */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .btn { background: var(--red); color: white; border: none; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+    .btn:active { opacity: 0.85; }
+    .btn-outline { background: var(--card-elevated); border: 1px solid var(--border); color: var(--text); }
+
+    /* Pestanyes */
+    .tab-view { display: none; animation: fadeIn 0.2s ease; }
+    .tab-view.active { display: block; }
+
+        /* Mini Reproductor Flotant estil captura */
+    .player-bar { position: fixed; bottom: 68px; left: 0; right: 0; padding: 0 12px; z-index: 45; pointer-events: none; }
+    .player-inner {
+      max-width: 936px; margin: 0 auto; pointer-events: auto;
+      background: linear-gradient(135deg, #5a0b1d 0%, #24070e 55%, #16060a 100%);
+      border: 1px solid rgba(255, 90, 120, 0.25);
+      border-top: 1px solid rgba(255, 160, 180, 0.55);
+      box-shadow: 0 -4px 24px rgba(225, 29, 72, 0.28), 0 8px 20px rgba(0, 0, 0, 0.85);
+      border-radius: 16px; padding: 10px 14px;
+    }
+    .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .mini-cover { width: 46px; height: 46px; border-radius: 8px; background: #140509; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; overflow: hidden; display: grid; place-items: center; color: #ffffff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .mini-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .now-playing { flex: 1; overflow: hidden; cursor: pointer; }
+    .now-title { font-size: 0.9rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.2px; }
+    .now-artist { font-size: 0.72rem; color: rgba(255,255,255,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .ctrl-btns { display: flex; align-items: center; gap: 14px; }
+    .ctrl-btn { background: none; border: none; color: #ffffff; cursor: pointer; display: grid; place-items: center; padding: 4px; transition: transform 0.15s; }
+    .ctrl-btn:active { transform: scale(0.88); }
+
+    /* Barra de progrés blanca amb punt */
+    .progress-wrap { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.22); border-radius: 3px; margin-top: 9px; cursor: pointer; position: relative; }
+    .progress-fill { height: 100%; background: #ffffff; width: 0%; border-radius: 3px; position: relative; }
+    .progress-fill::after { content: ''; position: absolute; right: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 8px #ffffff; }
+
+    /* Navegació Inferior amb icones blanques estil línia */
+    nav { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #070709; display: flex; justify-content: space-around; align-items: center; z-index: 50; }
+    .nav-btn { background: none; border: none; color: rgba(255,255,255,0.55); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.8px; cursor: pointer; flex: 1; transition: color 0.2s; }
+    .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: #ffffff; }
+    .nav-btn.active svg { filter: drop-shadow(0 0 6px rgba(255,255,255,0.5)); }
+
+
+    /* Modals (Perfil Membre i Història SKZ) */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; place-items: center; padding: 18px; z-index: 60; overflow-y: auto; }
+    .modal.open { display: grid; }
+    .modal-card { background: var(--card); border: 1px solid var(--red); border-radius: 18px; padding: 22px; max-width: 440px; width: 100%; text-align: center; max-height: 86vh; overflow-y: auto; }
+    .modal-avatar { width: 108px; height: 108px; border-radius: 50%; border: 3px solid var(--red); margin: 0 auto 12px; overflow: hidden; background: #1e1e24; display: grid; place-items: center; font-size: 2rem; font-weight: 800; color: white; }
+    .modal-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .tag-pill { display: inline-block; background: rgba(225,29,72,0.16); color: var(--red); border: 1px solid rgba(225,29,72,0.4); font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; margin: 2px; }
+    .history-block { background: var(--card-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; text-align: left; }
+    .history-block h4 { color: var(--red); font-size: 0.85rem; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .history-block p { font-size: 0.82rem; line-height: 1.48; color: #e4e4e7; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes strobeAnim { from { opacity: 0.25; transform: scale(0.97); } to { opacity: 1; transform: scale(1.03); } }
+    @keyframes beatAnim { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes spinCompass { 0% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } 100% { transform: rotate(-18deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
 </head>
 <body>
-  <!-- PORTADA INICIAL (SPLASH SCREEN) -->
-  <section id="splashScreen" class="splash-screen">
-    <div class="splash-overlay"></div>
-    <div class="splash-content">
-      <div class="splash-pill">ARCHIVE • ATLANTIC • 1943</div>
-      <h1 class="splash-title">U-BOAT<br>ARCHIVE</h1>
-      <button id="btnEnterApp" class="btn-gold-box">ENTRAR</button>
-      <div class="splash-footer">ATLANTIC 1943 • TYPE VIIC • STORM PATROL</div>
+
+<header>
+  <div class="logo">
+    <div class="compass-badge">✦</div>
+    <span>STAY ZONE</span>
+  </div>
+  <span style="font-size: 0.7rem; color: var(--red); font-weight: 800; letter-spacing: 1px;">SKZ • OFFLINE</span>
+</header>
+
+<div class="container">
+
+  <!-- PESTANYA 1: HOME -->
+  <section id="tab-home" class="tab-view active">
+    <div class="hero">
+      <span class="hero-tag">WORLD TOUR 2026–2027</span>
+      <h1><span>RUN IT</span><br>WORLD TOUR</h1>
+      <p style="font-size: 0.8rem; color: #d4d4d8; margin-top: 6px;">Estadi Olímpic Lluís Companys • 24 Juliol 2027</p>
+      <div class="cities">
+        <span>SEOUL</span><span>TOKYO</span><span>LA</span><span>LONDON</span><span class="active">BCN ★</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>ELS 8 MEMBRES I HISTÒRIA SKZ</span>
+      <span class="live-badge"><span class="dot"></span> SKZ</span>
+    </div>
+    <div class="members-scroll" id="members-row"></div>
+
+    <!-- Targeta Nachimbong estil imatge original -->
+    <div class="nachimbong-card" onclick="switchTab('lightstick')">
+      <div class="ls-mini-graphic">
+        <div class="ls-mini-globe">
+          <div class="ls-mini-ring"><div class="ls-mini-needle"></div></div>
+        </div>
+        <div class="ls-mini-handle"></div>
+      </div>
+      <div class="ls-specs">
+        <h3>"NACHIMBONG" DIGITAL LIGHTSTICK</h3>
+        <div class="conn">[SKZ OFFICIAL LIGHTSTICK VER. 2]</div>
+        <div class="ls-spec-row"><span>MODE:</span><span id="home-ls-mode">SYNC</span></div>
+        <div class="ls-spec-row"><span>COLOR:</span><span id="home-ls-color">SKZ RED</span></div>
+        <div class="ls-spec-row"><span>BRIGHTNESS:</span><span>HIGH</span></div>
+      </div>
+      <div class="ls-arrow">❯</div>
+    </div>
+
+    <!-- Accés ràpid a Discografia -->
+    <div class="section-title">
+      <span>DISCOGRAFIA</span>
+      <span style="color:var(--red); cursor:pointer;" onclick="switchTab('music')">VEURE TOTS ❯</span>
+    </div>
+    <div id="home-albums-preview" class="album-grid">
+      <div class="card" style="grid-column: 1 / -1; text-align:center; padding: 20px;">
+        <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;">Carrega la carpeta de música per explorar la discografia en mosaic.</p>
+        <button class="btn" onclick="pickMusicFolder()">📂 Carregar discografia (MP3)</button>
+      </div>
     </div>
   </section>
 
-  <!-- APLICACIÓ PRINCIPAL -->
-  <div id="appShell" class="app-shell hidden">
-    <!-- BARRA SUPERIOR -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="brand-badge">U7</div>
-        <div class="brand-info">
-          <div class="brand-name" id="appMainTitle">U-BOAT ARCHIV</div>
-          <div class="brand-sub" id="appSubTitle">KRIEGSMARINE • ARXIU NAVAL • CATALÀ</div>
-        </div>
-      </div>
-
-      <div class="topbar-right">
-        <button id="btnToggleEdit" class="icon-pill-btn" title="Activar/Desactivar Mode Edició">
-          <span id="eyeIcon">👁️</span> <span id="editModeLabel" class="hide-mobile">LECTURA</span>
-        </button>
-        <button id="btnSonarTop" class="pill-btn">
-          <span class="dot-gold"></span> SONAR
-        </button>
-        <button id="btnRotlicht" class="pill-btn pill-rotlicht">
-          <span class="dot-red"></span> <span id="rotlichtLabel">ROTLICHT</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- COS PRINCIPAL (SIDEBAR + CONTINGUT) -->
-    <div class="workspace">
-      <!-- MENÚ LATERAL -->
-      <aside class="sidebar" id="sidebar">
-        <div id="editSidebarTop" class="sidebar-edit-box hidden">
-          <button id="btnAddSection" class="btn-gold-full">+ AFEGIR SECCIÓ NOVA</button>
-          <p class="edit-hint">Mode edició actiu: clica qualsevol text, títol o foto per modificar-lo. Guardat il·limitat a IndexedDB.</p>
-        </div>
-
-        <nav id="sidebarNav" class="sidebar-nav"></nav>
-
-        <div id="editSidebarBottom" class="sidebar-edit-box sidebar-edit-bottom hidden">
-          <div class="edit-box-title">ARXIU LOCAL • INDEXEDDB</div>
-          <button id="btnExportJson" class="btn-gold-full">⬇ EXPORTAR TOT JSON</button>
-          <label class="btn-outline-full file-btn">
-            ⬆ IMPORTAR TOT JSON
-            <input type="file" id="inputImportJson" accept=".json" hidden />
-          </label>
-          <button id="btnResetDb" class="btn-danger-full">↺ RESTAURAR VALORS INICIALS</button>
-        </div>
-      </aside>
-
-      <!-- ÀREA DE CONTINGUT DINÀMIC -->
-      <main id="mainContent" class="main-content"></main>
-    </div>
-  </div>
-
-  <!-- MODAL D'EDITOR INDIVIDUAL DE FOTOS -->
-  <div id="photoEditorModal" class="photo-modal hidden">
-    <div class="photo-modal-header">
-      <div class="photo-modal-title">✎ EDICIÓ FOTO INDIVIDUAL • PREVIEW FITXA REAL</div>
-      <div class="photo-modal-sub">Canvis aïllats només per a aquesta imatge</div>
+    <!-- PESTANYA 2: DISCOGRAFIA, ALEATORI SENSE REPETICIÓ I PLAYLISTS -->
+  <section id="tab-music" class="tab-view">
+    <div class="section-title">
+      <span id="music-header-title">DISCOGRAFIA</span>
+      <button class="btn-outline" style="padding: 5px 10px; border-radius: 8px; font-size: 0.72rem; font-weight:700; cursor:pointer;" onclick="pickMusicFolder()">📂 Canviar carpeta</button>
     </div>
 
-    <div class="photo-modal-body">
-      <div class="photo-preview-stage">
-        <div class="preview-caption">PREVIEW FITXA • MIDA REAL</div>
-        <div id="photoPreviewCard" class="card preview-mock-card">
-          <div id="photoPreviewWrap" class="card-img-wrap">
-            <img id="photoPreviewImg" src="" alt="Preview" />
-          </div>
-          <div class="card-body">
-            <h3 id="photoPreviewTitle" class="card-title">Títol de la fitxa</h3>
-            <p class="card-desc">Previsualització real de com es veurà la fotografia dins la fitxa. L'alçada, l'ajust i l'enquadrament només afecten aquest registre.</p>
+    <input type="file" id="folder-input" webkitdirectory directory multiple accept="audio/*" style="display:none" />
+
+    <!-- Vista 1: Mosaic d'Àlbums + Playlists -->
+    <div id="albums-view">
+      <!-- Botons ràpids: Aleatori Total i Crear Playlist -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+        <button class="btn" onclick="playAllShuffled()">🔀 Aleatori Total</button>
+        <button class="btn btn-outline" onclick="createPlaylist()">➕ Nova Playlist</button>
+      </div>
+
+      <!-- Secció Les Meves Playlists -->
+      <div id="playlists-section" style="display:none; margin-bottom: 18px;">
+        <div class="section-title" style="margin-top: 4px;"><span>LES MEVES PLAYLISTS</span></div>
+        <div class="album-grid" id="playlists-grid"></div>
+      </div>
+
+      <!-- Mosaic d'Àlbums -->
+      <div class="section-title" style="margin-top: 4px;"><span>ÀLBUMS</span></div>
+      <div class="album-grid" id="album-grid">
+        <div class="card" style="grid-column: 1 / -1; text-align:center; padding: 28px;">
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Encara no has seleccionat cap carpeta amb la discografia MP3.</p>
+          <button class="btn" onclick="pickMusicFolder()">📂 Seleccionar carpeta de música</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 2: Detall d'un Àlbum o Playlist -->
+    <div id="album-detail-view" style="display:none;">
+      <button class="btn btn-outline" style="margin-bottom: 12px;" onclick="closeAlbumDetail()">⬅ Tornar a la discografia</button>
+      <div class="card" style="display:flex; gap:14px; align-items:center;">
+        <div id="detail-album-cover" style="width:84px; height:84px; border-radius:12px; background:#1c1c22; overflow:hidden; display:grid; place-items:center; flex-shrink:0; border:1px solid var(--border); font-size:2rem;">🧭</div>
+        <div style="overflow:hidden; flex:1;">
+          <h3 id="detail-album-name" style="font-size:1.05rem; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Àlbum</h3>
+          <p id="detail-album-info" style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">0 cançons</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" style="padding:7px 12px; font-size:0.76rem; width:auto;" onclick="playCurrentView(false)">▶ Ordre</button>
+            <button class="btn btn-outline" style="padding:7px 12px; font-size:0.76rem; width:auto; border-color:var(--red); color:var(--red);" onclick="playCurrentView(true)">🔀 Aleatori</button>
+            <button class="btn btn-outline" id="delete-pl-btn" style="padding:7px 10px; font-size:0.76rem; width:auto; display:none;" onclick="deleteCurrentPlaylist()">🗑️</button>
           </div>
         </div>
       </div>
+      <div class="card" id="album-tracks-list" style="padding: 8px;"></div>
+    </div>
+  </section>
 
-      <aside class="photo-controls-panel">
-        <div class="controls-title">CONTROLS MIDA INDIVIDUAL</div>
-        <p class="controls-desc">Puja una nova imatge des del teu dispositiu i ajusta'n l'alçada i l'enquadrament sense afectar la resta de fitxes.</p>
-
-        <label class="btn-gold-full file-btn" style="margin-bottom: 14px;">
-          📁 SELECCIONAR NOVA FOTO
-          <input type="file" id="photoFileInput" accept="image/*" hidden />
-        </label>
-
-        <div class="control-group">
-          <div class="control-row">
-            <label for="photoHeightSlider">MIDA ALÇADA FOTO:</label>
-            <span id="photoHeightVal" class="gold-val">220px</span>
-          </div>
-          <input type="range" id="photoHeightSlider" min="100" max="520" value="220" />
-          <div class="preset-btns">
-            <button type="button" class="btn-preset" data-h="160">160px PETITA</button>
-            <button type="button" class="btn-preset" data-h="220">220px DEFECTE</button>
-            <button type="button" class="btn-preset" data-h="340">340px GRAN</button>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <label for="photoFitSelect">OBJECT-FIT:</label>
-          <select id="photoFitSelect" class="naval-select">
-            <option value="cover">cover (omple, retalla)</option>
-            <option value="contain">contain (sencera, sense retallar)</option>
-            <option value="fill">fill (estira al marc)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label for="photoPosSelect">POSICIÓ ENQUADRAMENT:</label>
-          <select id="photoPosSelect" class="naval-select">
-            <option value="center center">Centre (center)</option>
-            <option value="top center">Dalt / Cap (top)</option>
-            <option value="bottom center">Baix (bottom)</option>
-            <option value="left center">Esquerra (left)</option>
-            <option value="right center">Dreta (right)</option>
-          </select>
-        </div>
-
-        <div class="modal-actions">
-          <button id="btnCancelPhoto" class="btn-outline-half">✕ CANCEL·LAR</button>
-          <button id="btnSavePhoto" class="btn-gold-half">✓ FET - GUARDAR</button>
-        </div>
-      </aside>
+  <!-- MODAL AFEGIR CANÇÓ A UNA PLAYLIST -->
+  <div class="modal" id="add-to-pl-modal" onclick="this.classList.remove('open')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 style="color: var(--red); margin-bottom: 4px;">AFEGIR A PLAYLIST</h3>
+      <p id="modal-song-title" style="font-size: 0.8rem; color: var(--muted); margin-bottom: 14px;"></p>
+      <div id="modal-pl-choices" style="display:flex; flex-direction:column; gap:8px; margin-bottom: 12px;"></div>
+      <button class="btn btn-outline" style="margin-bottom: 8px;" onclick="createPlaylistFromModal()">➕ Crear nova playlist</button>
+      <button class="btn" onclick="document.getElementById('add-to-pl-modal').classList.remove('open')">Cancel·lar</button>
     </div>
   </div>
 
-  <!-- VISOR AMPLIAT DE FOTO (LIGHTBOX LECTURA) -->
-  <div id="lightboxModal" class="lightbox-modal hidden">
-    <button id="btnCloseLightbox" class="btn-gold-box lightbox-close">✕ TANCAR IMATGE</button>
-    <img id="lightboxImg" src="" alt="Ampliada" />
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+  <!-- PESTANYA 3: LIGHTSTICK NACHIMBONG -->
+  <section id="tab-lightstick" class="tab-view">
+    <div class="section-title"><span>NACHIMBONG VER. 2 • CONTROL</span></div>
+    <div class="ls-stage" id="ls-stage">
+      <div class="nachimbong-full">
+        <div class="nb-globe" id="nb-globe">
+          <div class="nb-ring" id="nb-ring">
+            <div class="nb-needle" id="nb-needle"></div>
+          </div>
+        </div>
+        <div class="nb-neck" id="nb-neck"></div>
+        <div class="nb-handle"><div class="nb-power-btn" id="nb-power"></div></div>
+      </div>
+      <p style="margin-top: 18px; font-weight: 800; letter-spacing: 2px; font-size: 0.75rem; color: var(--muted); font-family: monospace;" id="ls-status">MODE: SYNC • SKZ RED</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;">
+      <button class="btn btn-outline" onclick="setLsMode('SYNC')">Fix (Sync)</button>
+      <button class="btn btn-outline" onclick="setLsMode('HEARTBEAT')">Batec</button>
+      <button class="btn btn-outline" onclick="setLsMode('STROBE')">Concert</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;">
+      <button class="btn" style="background:#e11d48;" onclick="setLsColor('#e11d48', 'SKZ RED')">Vermell</button>
+      <button class="btn" style="background:#fafafa; color:#09090b;" onclick="setLsColor('#fafafa', 'PURE WHITE')">Blanc</button>
+      <button class="btn" style="background:#3b82f6;" onclick="setLsColor('#3b82f6', 'OCEAN BLUE')">Blau</button>
+    </div>
+  </section>
+
+  <!-- PESTANYA 4: TOUR & PERFILS -->
+  <section id="tab-tour" class="tab-view">
+    <div class="section-title"><span>GIRA MUNDIAL RUN IT • BARCELONA</span></div>
+    <div class="card">
+      <span class="hero-tag">COMPTE ENRERE</span>
+      <h2 id="countdown" style="font-size: 1.4rem; margin: 6px 0; color: var(--red);">Calculant...</h2>
+      <p style="font-size: 0.85rem; line-height: 1.5; color: #e4e4d7;">
+        <strong>Data:</strong> Dissabte, 24 de juliol de 2027 (19:30 h)<br>
+        <strong>Recinte:</strong> Estadi Olímpic Lluís Companys, Barcelona<br>
+        <strong>Alineació:</strong> 7 membres (Lee Know en servei militar).
+      </p>
+    </div>
+
+    <div class="section-title"><span>FITXES COMPLETES DELS 8 MEMBRES</span></div>
+    <div id="profiles-list" style="display:grid; grid-template-columns: 1fr; gap: 12px;"></div>
+  </section>
+
+</div>
+
+<!-- MODAL FITXA AMPLIADA DE MEMBRE -->
+<div class="modal" id="member-modal" onclick="this.classList.remove('open')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-avatar" id="m-avatar"></div>
+    <h2 id="m-name" style="color: var(--red); margin-bottom: 4px;"></h2>
+    <p id="m-unit" style="font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 8px;"></p>
+    <div id="m-tags" style="margin-bottom: 12px;"></div>
+    <div class="history-block">
+      <h4>Biografia i Perfil</h4>
+      <p id="m-bio"></p>
+    </div>
+    <div class="history-block">
+      <h4>Curiositat / Anècdota</h4>
+      <p id="m-fact"></p>
+    </div>
+    <input type="file" id="member-photo-input" accept="image/*" style="display:none" />
+    <button class="btn btn-outline" style="margin-bottom: 8px;" onclick="document.getElementById('member-photo-input').click()">📷 Posar foto des de la galeria / SD</button>
+    <button class="btn" onclick="document.getElementById('member-modal').classList.remove('open')">Tancar</button>
+  </div>
+</div>
+
+<!-- MODAL HISTÒRIA I ANÈCDOTES DE STRAY KIDS -->
+<div class="modal" id="skz-history-modal" onclick="this.classList.remove('open')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-avatar" style="background: linear-gradient(135deg, #2a0811, #09090b); border-color: white;">
+      <svg viewBox="0 0 100 100" width="68" height="68">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 3"/>
+        <polygon points="50,10 56,44 90,50 56,56 50,90 44,56 10,50 44,44" fill="#e11d48"/>
+        <text x="50" y="56" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" letter-spacing="1">SKZ</text>
+      </svg>
+    </div>
+    <h2 style="color: var(--red); margin-bottom: 2px;">STRAY KIDS (스트레이 키즈)</h2>
+    <p style="font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 14px;">DEBUT: 25 DE MARÇ DE 2018 • JYP ENTERTAINMENT</p>
+
+    <div class="history-block">
+      <h4>🧭 L'origen del nom i la brúixola</h4>
+      <p>A diferència d'altres grups de K-pop creats per l'agència, va ser <strong>Bang Chan</strong> qui va triar personalment els membres entre els aprenents de JYP el 2017. El nom <em>Stray Kids</em> simbolitza joves que surten dels camins marcats per trobar el seu propi rumb, motiu pel qual la <strong>brúixola</strong> és el seu emblema central.</p>
+    </div>
+
+    <div class="history-block">
+      <h4>❤️ Per què els fans es diuen STAY?</h4>
+      <p>El nom del fandom es va anunciar l'1 d'agost de 2018. Si treus la lletra <strong>"R"</strong> de <em>STRAY</em> queda <strong>STAY</strong> ("quedar-se"): representa que els fans són la raó per la qual Stray Kids es queda i continua fent música.</p>
+    </div>
+
+    <div class="history-block">
+      <h4>🔥 El naixement del "So Mala"</h4>
+      <p>Abans de debutar, Bang Chan, Changbin i Han ja publicaven cançons independents a SoundCloud sota el nom de <strong>3RACHA</strong>. El 2020, amb <em>"God's Menu"</em>, van batejar el seu estil musical com a <em>"Mala Taste Genre"</em> (inspirant-se en una salsa picant xinesa molt intensa), definint un so explosiu i autoproduït que ha batut rècords amb 9 números 1 consecutius al <em>Billboard 200</em>.</p>
+    </div>
+
+    <div class="history-block">
+      <h4>🐾 L'univers SKZOO</h4>
+      <p>El 2020 van presentar els <strong>SKZOO</strong>, vuit avatars animals creats a imatge de cada membre (Wolf Chan, Leebit, DWAEKKI, Jiniret, HAN QUOKKA, BbokAri, PuppyM i FoxI.Ny) que protagonitzen videoclips, marxandatge i concerts.</p>
+    </div>
+
+    <button class="btn" onclick="document.getElementById('skz-history-modal').classList.remove('open')">Tancar</button>
+  </div>
+</div>
+
+<!-- MINI REPRODUCTOR FLOTANT VERMELL -->
+<div class="player-bar">
+  <div class="player-inner">
+    <div class="player-controls">
+      <div class="mini-cover" id="mini-cover" onclick="switchTab('music')">✦</div>
+      <div class="now-playing" onclick="switchTab('music')">
+        <div class="now-title" id="now-title">Selecciona la discografia MP3</div>
+        <div class="now-artist" id="now-artist">Stray Kids • STAY ZONE</div>
+      </div>
+      <div class="ctrl-btns">
+        <button class="ctrl-btn" onclick="prevTrack()" aria-label="Anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="play-btn" onclick="togglePlay()" aria-label="Reproduir">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctrl-btn" onclick="nextTrack()" aria-label="Següent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-wrap" id="progress-wrap" onclick="seekAudio(event)">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENÚ INFERIOR AMB ICONES BLANQUES -->
+<nav>
+  <button class="nav-btn active" onclick="switchTab('home', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none"/></svg>
+    HOME
+  </button>
+  <button class="nav-btn" onclick="switchTab('music', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 6.36 2.64"/></svg>
+    DISCOGRAFIA
+  </button>
+  <button class="nav-btn" onclick="switchTab('lightstick', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><polygon points="12 5 13 7 15 8 13 9 12 11 11 9 9 8 11 7" fill="currentColor" stroke="none"/><path d="M10 13h4v7a2 2 0 0 1-4 0v-7z"/></svg>
+    LIGHTSTICK
+  </button>
+  <button class="nav-btn" onclick="switchTab('tour', this)">
+    <svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/><line x1="15" y1="7" x2="15" y2="17" stroke-dasharray="2 2"/></svg>
+    TOUR & SKZ
+  </button>
+</nav>
+
+
+<audio id="audio"></audio>
+
+<script>
+  // --- 1. DADES AMPLIADES DELS 8 MEMBRES ---
+  const MEMBERS = [
+    {
+      id: "bangchan",
+      name: "Bang Chan",
+      fullName: "Christopher Bahng (방찬)",
+      birth: "3 d'octubre de 1997 • Seül / Sydney",
+      unit: "3RACHA • Líder, Productor, Vocalista, Raper",
+      skzoo: "Wolf Chan (Llop)",
+      initials: "BC",
+      bio: "Va entrenar durant 7 anys a JYP Entertainment abans de debutar. Com a líder i productor principal dins de 3RACHA, participa en la composició, lletra i arranjaments de gairebé tota la discografia del grup.",
+      fact: "Parla anglès, coreà i japonès, és un excel·lent nedador (el seu pare és entrenador de natació a Austràlia) i va ser ell qui va triar un per un els membres de Stray Kids."
+    },
+    {
+      id: "leeknow",
+      name: "Lee Know",
+      fullName: "Lee Min-ho (이민호)",
+      birth: "25 d'octubre de 1998 • Gimpo, Corea del Sud",
+      unit: "DanceRACHA • Ballarí Principal, Vocalista",
+      skzoo: "Leebit (Conill)",
+      initials: "LK",
+      bio: "Abans d'unir-se a Stray Kids, va treballar com a ballarí professional de suport per a BTS durant la seva gira mundial. És el líder de rendiment coreogràfic del grup i destaca per la seva precisió tècnica i falsets nets.",
+      fact: "Té tres gats molt famosos entre els fans (Soonie, Doongie i Dori), és ambidextre i té cinturó negre en taekwondo, hapkido i arts marcials."
+    },
+    {
+      id: "changbin",
+      name: "Changbin",
+      fullName: "Seo Chang-bin (서창빈)",
+      birth: "11 d'agost de 1999 • Yongin, Corea del Sud",
+      unit: "3RACHA • Raper Principal, Productor",
+      skzoo: "DWAEKKI (Porc-conill)",
+      initials: "CB",
+      bio: "Considerat un dels rapers més ràpids i potents de la quarta generació del K-pop. Dins de 3RACHA aporta melodies enganxoses i tornades icòniques que equilibren la duresa del seu rap.",
+      fact: "Tot i la seva imatge intensa i musculada a l'escenari, és famós pel seu sentit de l'humor, el seu afecte pels companys i per no poder dormir sense el seu peluix Gyu."
+    },
+    {
+      id: "hyunjin",
+      name: "Hyunjin",
+      fullName: "Hwang Hyun-jin (황현진)",
+      birth: "20 de març de 2000 • Seül, Corea del Sud",
+      unit: "DanceRACHA • Ballarí Principal, Raper, Visual",
+      skzoo: "Jiniret (Fura)",
+      initials: "HJ",
+      bio: "Va ser descobert pel carrer per un caçatalents de JYP mentre comprava amb la seva mare. Destaca per una presència escènica magnètica, fluïdesa en la dansa contemporània i un gran interès per l'art i la moda.",
+      fact: "És un apassionat de la pintura (sovint comparteix els seus quadres amb STAY) i té un gos chihuahua de pèl llarg anomenat Kkami."
+    },
+    {
+      id: "han",
+      name: "Han",
+      fullName: "Han Ji-sung (한지성)",
+      birth: "14 de setembre de 2000 • Incheon, Corea del Sud",
+      unit: "3RACHA • Raper, Vocalista, Productor",
+      skzoo: "HAN QUOKKA (Quokka)",
+      initials: "HN",
+      bio: "Un autèntic artista tot terreny ('ace'): capaç de fer rap d'alta velocitat i, tot seguit, cantar les notes agudes més exigents del repertori. Va passar part de la seva infància i adolescència a Malàisia.",
+      fact: "És capaç d'escriure i gravar una cançó sencera en menys d'una hora, li encanta el pastís de formatge i té una gran habilitat per imitar veus i animals."
+    },
+    {
+      id: "felix",
+      name: "Felix",
+      fullName: "Felix Lee / Lee Yong-bok (이용복)",
+      birth: "15 de setembre de 2000 • Sydney, Austràlia",
+      unit: "DanceRACHA • Ballarí, Raper",
+      skzoo: "BbokAri (Pollet)",
+      initials: "FX",
+      bio: "Nascut i criat a Sydney, va viatjar a Corea el 2017 sense saber parlar coreà per perseguir el seu somni. La seva veu greu de baix profund és un dels segells d'identitat més reconeixibles de Stray Kids arreu del món.",
+      fact: "Li encanta fer rebosteria (és famós per portar brownies casolans al personal i als companys) i és ambaixador global de cases d'alta costura."
+    },
+    {
+      id: "seungmin",
+      name: "Seungmin",
+      fullName: "Kim Seung-min (김승민)",
+      birth: "22 de setembre de 2000 • Seül, Corea del Sud",
+      unit: "VocalRACHA • Vocalista Principal",
+      skzoo: "PuppyM (Cadell)",
+      initials: "SM",
+      bio: "Va entrar a JYP després d'obtenir el segon lloc en una audició oberta el 2017. Aporta una tècnica vocal impecable, estabilitat en directe i una gran sensibilitat interpretativa, havent cantat nombroses bandes sonores (OST) de sèries coreanes.",
+      fact: "De petit somiava a ser jugador professional de beisbol, és el membre més metòdic i ordenat del grup i va escriure un diari personal cada dia durant els seus anys d'entrenament."
+    },
+    {
+      id: "in",
+      name: "I.N",
+      fullName: "Yang Jeong-in (양정인)",
+      birth: "8 de febrer de 2001 • Busan, Corea del Sud",
+      unit: "VocalRACHA • Vocalista, Maknae",
+      skzoo: "FoxI.Ny (Guineu del desert)",
+      initials: "IN",
+      bio: "El membre més jove ('maknae') de Stray Kids. Posseeix un timbre vocal càlid i distintiu amb influències del trot coreà tradicional que aporta un color únic als ponts i tornades del grup.",
+      fact: "Abans de ser aprenent de JYP va treballar com a model infantil a Busan, li encanta la moda urbana i és l'únic membre que no sap nedar."
     }
-  </script>
+  ];
+
+  let selectedMemberId = null;
+
+  function renderMembers() {
+    const membersRow = document.getElementById('members-row');
+    const profilesList = document.getElementById('profiles-list');
+    membersRow.innerHTML = '';
+    profilesList.innerHTML = '';
+
+    MEMBERS.forEach(m => {
+      const savedPhoto = localStorage.getItem('skz_photo_' + m.id);
+      const avatarHtml = savedPhoto ? `<img src="${savedPhoto}" alt="${m.name}" />` : m.initials;
+
+      membersRow.innerHTML += `
+        <div class="member-card" onclick="openMember('${m.id}')">
+          <div class="avatar-ring"><div class="avatar-inner">${avatarHtml}</div></div>
+          <div class="member-name">${m.name}</div>
+          <div class="member-sub">${m.unit.split(' ')[0]}</div>
+        </div>`;
+
+      profilesList.innerHTML += `
+        <div class="card" style="display:flex; gap:14px; align-items:flex-start; cursor:pointer;" onclick="openMember('${m.id}')">
+          <div class="avatar-ring" style="width:62px; height:62px; flex-shrink:0; margin:0;">
+            <div class="avatar-inner">${avatarHtml}</div>
+          </div>
+          <div>
+            <h3 style="color:var(--red);">${m.name} <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">• ${m.skzoo}</span></h3>
+            <div style="font-size:0.73rem; color:#fafafa; font-weight:600; margin-bottom:4px;">${m.birth}</div>
+            <div style="font-size:0.72rem; color:var(--red); margin-bottom:6px;">${m.unit}</div>
+            <p style="font-size:0.8rem; color:#d4d4d8; line-height:1.42;">${m.bio}</p>
+          </div>
+        </div>`;
+    });
+
+    // 9a ICONA: LOGO STRAY KIDS (HISTÒRIA I ANÈCDOTES)
+    membersRow.innerHTML += `
+      <div class="member-card" onclick="document.getElementById('skz-history-modal').classList.add('open')">
+        <div class="avatar-ring skz-special">
+          <div class="avatar-inner" style="background: radial-gradient(circle, #2a0811, #09090b);">
+            <svg viewBox="0 0 100 100" width="44" height="44">
+              <polygon points="50,6 57,43 94,50 57,57 50,94 43,57 6,50 43,43" fill="#e11d48"/>
+              <text x="50" y="57" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="900" letter-spacing="1">SKZ</text>
+            </svg>
+          </div>
+        </div>
+        <div class="member-name" style="color:var(--red);">SKZ INFO</div>
+        <div class="member-sub">Història</div>
+      </div>`;
+  }
+
+  function openMember(id) {
+    selectedMemberId = id;
+    const m = MEMBERS.find(x => x.id === id);
+    const savedPhoto = localStorage.getItem('skz_photo_' + m.id);
+    document.getElementById('m-avatar').innerHTML = savedPhoto ? `<img src="${savedPhoto}" />` : m.initials;
+    document.getElementById('m-name').textContent = m.name;
+    document.getElementById('m-unit').textContent = `${m.fullName} • ${m.birth}`;
+    document.getElementById('m-tags').innerHTML = `
+      <span class="tag-pill">${m.unit.split('•')[0].trim()}</span>
+      <span class="tag-pill">🐾 ${m.skzoo}</span>
+    `;
+    document.getElementById('m-bio').textContent = m.bio;
+    document.getElementById('m-fact').textContent = m.fact;
+    document.getElementById('member-modal').classList.add('open');
+  }
+
+  // Guardar foto personalitzada del membre
+  document.getElementById('member-photo-input').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file || !selectedMemberId) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const size = 240;
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const min = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - min)/2, (img.height - min)/2, min, min, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        localStorage.setItem('skz_photo_' + selectedMemberId, dataUrl);
+        renderMembers();
+        openMember(selectedMemberId);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  renderMembers();
+
+  // --- 2. LECTOR BINARI NATIU DE METADADES ID3v2 (TÍTOL, ÀLBUM I PORTADA MP3) ---
+  async function parseID3(file) {
+    const fallbackTitle = file.name.replace(/\.mp3$/i, '');
+    const pathParts = (file.webkitRelativePath || '').split('/');
+    const folderAlbum = pathParts.length > 2 ? pathParts[pathParts.length - 2] : 'Stray Kids';
+
+    try {
+      const slice = file.slice(0, 650000);
+      const buffer = await slice.arrayBuffer();
+      const view = new DataView(buffer);
+
+      if (view.getUint8(0) !== 0x49 || view.getUint8(1) !== 0x44 || view.getUint8(2) !== 0x33) {
+        return { title: fallbackTitle, album: folderAlbum, cover: null };
+      }
+
+      const majorVersion = view.getUint8(3);
+      const tagSize = ((view.getUint8(6) & 0x7f) << 21) | ((view.getUint8(7) & 0x7f) << 14) | ((view.getUint8(8) & 0x7f) << 7) | (view.getUint8(9) & 0x7f);
+      const limit = Math.min(tagSize + 10, buffer.byteLength);
+
+      let offset = 10;
+      let title = fallbackTitle;
+      let album = folderAlbum;
+      let cover = null;
+
+      while (offset + 10 < limit) {
+        const frameId = String.fromCharCode(view.getUint8(offset), view.getUint8(offset+1), view.getUint8(offset+2), view.getUint8(offset+3));
+        if (frameId === '\0\0\0\0') break;
+
+        let frameSize = majorVersion === 4
+          ? ((view.getUint8(offset+4) & 0x7f) << 21) | ((view.getUint8(offset+5) & 0x7f) << 14) | ((view.getUint8(offset+6) & 0x7f) << 7) | (view.getUint8(offset+7) & 0x7f)
+          : view.getUint32(offset + 4);
+
+        if (frameSize <= 0 || offset + 10 + frameSize > limit) break;
+        const dataStart = offset + 10;
+
+        if (frameId === 'TIT2' || frameId === 'TALB') {
+          const encoding = view.getUint8(dataStart);
+          const textBytes = new Uint8Array(buffer, dataStart + 1, frameSize - 1);
+          const decoder = new TextDecoder(encoding === 1 || encoding === 2 ? 'utf-16' : 'utf-8');
+          const decoded = decoder.decode(textBytes).replace(/\0/g, '').trim();
+          if (decoded) {
+            if (frameId === 'TIT2') title = decoded;
+            if (frameId === 'TALB') album = decoded;
+          }
+        } else if (frameId === 'APIC' && !cover) {
+          let p = dataStart + 1;
+          let mime = '';
+          while (p < dataStart + frameSize && view.getUint8(p) !== 0) {
+            mime += String.fromCharCode(view.getUint8(p++));
+          }
+          p += 2;
+          const encoding = view.getUint8(dataStart);
+          if (encoding === 1 || encoding === 2) {
+            while (p + 1 < dataStart + frameSize && !(view.getUint8(p) === 0 && view.getUint8(p+1) === 0)) p += 2;
+            p += 2;
+          } else {
+            while (p < dataStart + frameSize && view.getUint8(p) !== 0) p++;
+            p += 1;
+          }
+          if (p < dataStart + frameSize) {
+            const imgBytes = new Uint8Array(buffer, p, (dataStart + frameSize) - p);
+            const blob = new Blob([imgBytes], { type: mime || 'image/jpeg' });
+            cover = URL.createObjectURL(blob);
+          }
+        }
+        offset += 10 + frameSize;
+      }
+      return { title, album, cover };
+    } catch (e) {
+      return { title: fallbackTitle, album: folderAlbum, cover: null };
+    }
+  }
+
+    // --- 3. GESTIÓ DE DISCOGRAFIA, ALEATORI SENSE REPETICIÓ I PLAYLISTS ---
+  let allTracks = [];
+  let albumsMap = {};
+  let activeQueue = [];
+  let currentIndex = 0;
+  let currentViewType = null; // 'album' o 'playlist'
+  let currentViewId = null;
+  let pendingTrackToAdd = null;
+  const audio = document.getElementById('audio');
+
+  // Playlists guardades al dispositiu (es guarden per nom de fitxer per recuperar-les sempre)
+  let userPlaylists = JSON.parse(localStorage.getItem('skz_user_playlists') || '{}');
+
+  function savePlaylists() {
+    localStorage.setItem('skz_user_playlists', JSON.stringify(userPlaylists));
+  }
+
+  // Algoritme Fisher-Yates: barreja tota la llista sense repetir cap cançó
+  function shuffleNoRepeat(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  // --- MEMÒRIA PERMANENT DE LA CARPETA SD (INDEXEDDB + FILE SYSTEM ACCESS) ---
+  function openFolderDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('StayZoneMusicDB', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('handles');
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveDirectoryHandle(handle) {
+    const db = await openFolderDB();
+    const tx = db.transaction('handles', 'readwrite');
+    tx.objectStore('handles').put(handle, 'sdMusicFolder');
+  }
+
+  async function getSavedDirectoryHandle() {
+    const db = await openFolderDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction('handles', 'readonly');
+      const req = tx.objectStore('handles').get('sdMusicFolder');
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function readFilesFromDirectoryHandle(dirHandle) {
+    const collected = [];
+    async function scan(handle, path = '') {
+      for await (const entry of handle.values()) {
+        if (entry.kind === 'file' && (entry.name.toLowerCase().endsWith('.mp3') || entry.name.toLowerCase().endsWith('.m4a'))) {
+          const file = await entry.getFile();
+          Object.defineProperty(file, 'webkitRelativePath', { value: path + '/' + entry.name });
+          collected.push(file);
+        } else if (entry.kind === 'directory') {
+          await scan(entry, path + '/' + entry.name);
+        }
+      }
+    }
+    await scan(dirHandle, dirHandle.name);
+    return collected;
+  }
+
+  async function processLoadedMp3Files(rawFiles) {
+    const files = Array.from(rawFiles).filter(f => f.type.startsWith('audio/') || f.name.toLowerCase().endsWith('.mp3'));
+    if (!files.length) return alert("No s'han trobat arxius MP3 en aquesta carpeta.");
+
+    document.getElementById('album-grid').innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--red);">Llegint discografia i caràtules (${files.length} cançons)...</p>`;
+    document.getElementById('home-albums-preview').innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:20px; color:var(--red);">Carregant discografia...</p>`;
+
+    allTracks = [];
+    albumsMap = {};
+
+    for (const file of files.sort((a, b) => a.name.localeCompare(b.name))) {
+      const meta = await parseID3(file);
+      const trackObj = { file, fileName: file.name, title: meta.title, album: meta.album, cover: meta.cover };
+      allTracks.push(trackObj);
+
+      if (!albumsMap[meta.album]) {
+        albumsMap[meta.album] = { name: meta.album, cover: meta.cover, tracks: [] };
+      }
+      if (!albumsMap[meta.album].cover && meta.cover) {
+        albumsMap[meta.album].cover = meta.cover;
+      }
+      albumsMap[meta.album].tracks.push(trackObj);
+    }
+
+    renderAlbumsMosaic();
+    renderPlaylistsMosaic();
+    if (!activeQueue.length && allTracks.length) {
+      activeQueue = [...allTracks];
+      playFromQueue(0, false);
+    }
+  }
+
+  async function pickMusicFolder() {
+    if ('showDirectoryPicker' in window) {
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+        await saveDirectoryHandle(dirHandle);
+        const files = await readFilesFromDirectoryHandle(dirHandle);
+        processLoadedMp3Files(files);
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    document.getElementById('folder-input').click();
+  }
+
+  async function reconnectSavedFolder() {
+    const handle = await getSavedDirectoryHandle();
+    if (!handle) return pickMusicFolder();
+    const perm = await handle.requestPermission({ mode: 'read' });
+    if (perm === 'granted') {
+      const files = await readFilesFromDirectoryHandle(handle);
+      processLoadedMp3Files(files);
+    }
+  }
+
+  document.getElementById('folder-input').addEventListener('change', (e) => {
+    processLoadedMp3Files(e.target.files);
+  });
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    const saved = await getSavedDirectoryHandle();
+    if (saved) {
+      const btnHtml = `
+        <div class="card" style="grid-column: 1 / -1; text-align:center; padding: 20px;">
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;">Carpeta desada: <strong>${saved.name}</strong></p>
+          <button class="btn" onclick="reconnectSavedFolder()">⚡ Carregar discografia (${saved.name})</button>
+        </div>`;
+      document.getElementById('home-albums-preview').innerHTML = btnHtml;
+      document.getElementById('album-grid').innerHTML = btnHtml;
+    }
+  });
+
+
+  function renderAlbumsMosaic() {
+    const albumNames = Object.keys(albumsMap);
+    const grid = document.getElementById('album-grid');
+    const homePreview = document.getElementById('home-albums-preview');
+
+    const buildTile = (alb) => `
+      <div class="album-tile" onclick='openAlbumDetail(${JSON.stringify(alb.name)})'>
+        <div class="album-art-box">
+          ${alb.cover ? `<img src="${alb.cover}" alt="${alb.name}" />` : `<div class="album-fallback-icon">🧭</div>`}
+        </div>
+        <div class="album-meta">
+          <div class="album-name">${alb.name}</div>
+          <div class="album-count">${alb.tracks.length} cançons</div>
+        </div>
+      </div>`;
+
+    grid.innerHTML = albumNames.map(name => buildTile(albumsMap[name])).join('');
+    homePreview.innerHTML = albumNames.slice(0, 4).map(name => buildTile(albumsMap[name])).join('');
+  }
+
+  // --- GESTIÓ DE PLAYLISTS PERSONALITZADES ---
+  function renderPlaylistsMosaic() {
+    const plNames = Object.keys(userPlaylists);
+    const section = document.getElementById('playlists-section');
+    const grid = document.getElementById('playlists-grid');
+
+    if (!plNames.length) {
+      section.style.display = 'none';
+      return;
+    }
+    section.style.display = 'block';
+    grid.innerHTML = plNames.map(name => {
+      const savedNames = userPlaylists[name] || [];
+      const matchedTracks = savedNames.map(fn => allTracks.find(t => t.fileName === fn)).filter(Boolean);
+      const firstCover = matchedTracks.find(t => t.cover)?.cover;
+      const countLabel = allTracks.length ? `${matchedTracks.length} cançons` : `${savedNames.length} guardades`;
+      return `
+        <div class="album-tile" style="border-color: rgba(225,29,72,0.4);" onclick='openPlaylistDetail(${JSON.stringify(name)})'>
+          <div class="album-art-box">
+            ${firstCover ? `<img src="${firstCover}" alt="${name}" />` : `<div class="album-fallback-icon">❤️</div>`}
+          </div>
+          <div class="album-meta">
+            <div class="album-name">${name}</div>
+            <div class="album-count">${countLabel}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function createPlaylist() {
+    const name = prompt("Nom de la nova playlist (ex: Concert BCN, Gym SKZ):");
+    if (!name || !name.trim()) return;
+    const clean = name.trim();
+    if (!userPlaylists[clean]) userPlaylists[clean] = [];
+    savePlaylists();
+    renderPlaylistsMosaic();
+  }
+
+  function openAddToPlaylist(trackIdxInView) {
+    const list = getCurrentViewTracks();
+    pendingTrackToAdd = list[trackIdxInView];
+    if (!pendingTrackToAdd) return;
+
+    document.getElementById('modal-song-title').textContent = pendingTrackToAdd.title;
+    renderModalPlaylistChoices();
+    document.getElementById('add-to-pl-modal').classList.add('open');
+  }
+
+  function renderModalPlaylistChoices() {
+    const box = document.getElementById('modal-pl-choices');
+    const plNames = Object.keys(userPlaylists);
+    if (!plNames.length) {
+      box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">Encara no tens cap playlist. Crea'n una ara!</p>`;
+      return;
+    }
+    box.innerHTML = plNames.map(name => `
+      <button class="btn btn-outline" onclick='confirmAddToPlaylist(${JSON.stringify(name)})'>
+        ❤️ ${name} (${userPlaylists[name].length})
+      </button>
+    `).join('');
+  }
+
+  function createPlaylistFromModal() {
+    const name = prompt("Nom de la nova playlist:");
+    if (!name || !name.trim()) return;
+    const clean = name.trim();
+    if (!userPlaylists[clean]) userPlaylists[clean] = [];
+    confirmAddToPlaylist(clean);
+  }
+
+  function confirmAddToPlaylist(plName) {
+    if (!pendingTrackToAdd) return;
+    if (!userPlaylists[plName].includes(pendingTrackToAdd.fileName)) {
+      userPlaylists[plName].push(pendingTrackToAdd.fileName);
+      savePlaylists();
+      renderPlaylistsMosaic();
+    }
+    document.getElementById('add-to-pl-modal').classList.remove('open');
+  }
+
+  function removeTrackFromPlaylist(idx) {
+    if (currentViewType !== 'playlist' || !currentViewId) return;
+    userPlaylists[currentViewId].splice(idx, 1);
+    savePlaylists();
+    renderPlaylistsMosaic();
+    openPlaylistDetail(currentViewId);
+  }
+
+  function deleteCurrentPlaylist() {
+    if (currentViewType !== 'playlist' || !currentViewId) return;
+    if (confirm(`Vols esborrar la playlist "${currentViewId}"?`)) {
+      delete userPlaylists[currentViewId];
+      savePlaylists();
+      renderPlaylistsMosaic();
+      closeAlbumDetail();
+    }
+  }
+
+  // --- DETALL D'ÀLBUM O PLAYLIST ---
+  function getCurrentViewTracks() {
+    if (currentViewType === 'album' && albumsMap[currentViewId]) {
+      return albumsMap[currentViewId].tracks;
+    }
+    if (currentViewType === 'playlist' && userPlaylists[currentViewId]) {
+      return userPlaylists[currentViewId].map(fn => allTracks.find(t => t.fileName === fn)).filter(Boolean);
+    }
+    return [];
+  }
+
+  function openAlbumDetail(albumName) {
+    const alb = albumsMap[albumName];
+    if (!alb) return;
+    currentViewType = 'album';
+    currentViewId = albumName;
+
+    switchTab('music');
+    document.getElementById('albums-view').style.display = 'none';
+    document.getElementById('album-detail-view').style.display = 'block';
+    document.getElementById('music-header-title').textContent = 'ÀLBUM';
+    document.getElementById('delete-pl-btn').style.display = 'none';
+
+    document.getElementById('detail-album-name').textContent = alb.name;
+    document.getElementById('detail-album-info').textContent = `${alb.tracks.length} cançons • Stray Kids`;
+    document.getElementById('detail-album-cover').innerHTML = alb.cover ? `<img src="${alb.cover}" style="width:100%;height:100%;object-fit:cover;" />` : '🧭';
+    renderDetailTracks();
+  }
+
+  function openPlaylistDetail(plName) {
+    if (!allTracks.length) return alert("Carrega primer la carpeta MP3 perquè sonin les cançons de la playlist!");
+    currentViewType = 'playlist';
+    currentViewId = plName;
+    const tracks = getCurrentViewTracks();
+    const firstCover = tracks.find(t => t.cover)?.cover;
+
+    switchTab('music');
+    document.getElementById('albums-view').style.display = 'none';
+    document.getElementById('album-detail-view').style.display = 'block';
+    document.getElementById('music-header-title').textContent = 'PLAYLIST';
+    document.getElementById('delete-pl-btn').style.display = 'inline-flex';
+
+    document.getElementById('detail-album-name').textContent = plName;
+    document.getElementById('detail-album-info').textContent = `${tracks.length} cançons • Playlist personal`;
+    document.getElementById('detail-album-cover').innerHTML = firstCover ? `<img src="${firstCover}" style="width:100%;height:100%;object-fit:cover;" />` : '❤️';
+    renderDetailTracks();
+  }
+
+  function renderDetailTracks() {
+    const tracks = getCurrentViewTracks();
+    const list = document.getElementById('album-tracks-list');
+    if (!tracks.length) {
+      list.innerHTML = `<p style="text-align:center; padding:20px; color:var(--muted); font-size:0.82rem;">Aquesta llista encara és buida. Afegeix cançons prement el botó + des de qualsevol àlbum!</p>`;
+      return;
+    }
+    list.innerHTML = tracks.map((t, idx) => {
+      const isPlaying = activeQueue[currentIndex] === t;
+      const actionBtn = currentViewType === 'album'
+        ? `<button class="ctrl-btn" style="font-size:1.1rem; color:var(--red); padding:2px 8px;" onclick="event.stopPropagation(); openAddToPlaylist(${idx})" title="Afegir a playlist">＋</button>`
+        : `<button class="ctrl-btn" style="font-size:0.9rem; color:var(--muted); padding:2px 8px;" onclick="event.stopPropagation(); removeTrackFromPlaylist(${idx})" title="Treure de la playlist">✕</button>`;
+
+      return `
+        <div class="track-item ${isPlaying ? 'playing' : ''}" onclick="startDetailAt(${idx})">
+          <span class="track-title" style="max-width:75%;">${idx + 1}. ${t.title}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span>${isPlaying ? '🔊' : '▶'}</span>
+            ${actionBtn}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function closeAlbumDetail() {
+    currentViewType = null;
+    currentViewId = null;
+    document.getElementById('album-detail-view').style.display = 'none';
+    document.getElementById('albums-view').style.display = 'block';
+    document.getElementById('music-header-title').textContent = 'DISCOGRAFIA';
+  }
+
+  // Reproducció aleatòria sense repetició de TOTA la discografia
+  function playAllShuffled() {
+    if (!allTracks.length) return alert("Carrega primer la carpeta de música MP3!");
+    activeQueue = shuffleNoRepeat(allTracks);
+    playFromQueue(0, true);
+  }
+
+  // Reproducció en ordre o aleatori sense repetició dins de l'àlbum o playlist
+  function playCurrentView(shuffle = false) {
+    const tracks = getCurrentViewTracks();
+    if (!tracks.length) return;
+    activeQueue = shuffle ? shuffleNoRepeat(tracks) : [...tracks];
+    playFromQueue(0, true);
+  }
+
+  function startDetailAt(idx) {
+    const tracks = getCurrentViewTracks();
+    if (!tracks.length) return;
+    activeQueue = [...tracks];
+    playFromQueue(idx, true);
+  }
+
+  const SVG_PLAY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const SVG_PAUSE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  function updateLockScreen(track) {
+    if (!('mediaSession' in navigator)) return;
+
+    const artworkList = track.cover
+      ? [{ src: track.cover, sizes: '512x512', type: 'image/jpeg' }]
+      : [];
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title,
+      artist: 'Stray Kids',
+      album: track.album,
+      artwork: artworkList
+    });
+
+    navigator.mediaSession.setActionHandler('play', () => {
+      audio.play();
+      document.getElementById('play-btn').innerHTML = SVG_PAUSE;
+      navigator.mediaSession.playbackState = 'playing';
+    });
+
+    navigator.mediaSession.setActionHandler('pause', () => {
+      audio.pause();
+      document.getElementById('play-btn').innerHTML = SVG_PLAY;
+      navigator.mediaSession.playbackState = 'paused';
+    });
+
+    navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
+    navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
+  }
+
+  function playFromQueue(idx, autoPlay = true) {
+    if (!activeQueue.length) return;
+    currentIndex = idx;
+    const track = activeQueue[currentIndex];
+    audio.src = URL.createObjectURL(track.file);
+
+    document.getElementById('now-title').textContent = track.title;
+    document.getElementById('now-artist').textContent = `${track.album} • Stray Kids`;
+    document.getElementById('mini-cover').innerHTML = track.cover ? `<img src="${track.cover}" />` : '✦';
+
+    updateLockScreen(track);
+
+    if (autoPlay) {
+      audio.play();
+      document.getElementById('play-btn').innerHTML = SVG_PAUSE;
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+    }
+    if (currentViewId) renderDetailTracks();
+  }
+
+
+  function togglePlay() {
+    if (!activeQueue.length) return switchTab('music');
+    if (audio.paused) {
+      audio.play();
+      document.getElementById('play-btn').innerHTML = SVG_PAUSE;
+    } else {
+      audio.pause();
+      document.getElementById('play-btn').innerHTML = SVG_PLAY;
+    }
+  }
+
+  function nextTrack() {
+    if (!activeQueue.length) return;
+    playFromQueue((currentIndex + 1) % activeQueue.length, true);
+  }
+
+  function prevTrack() {
+    if (!activeQueue.length) return;
+    playFromQueue((currentIndex - 1 + activeQueue.length) % activeQueue.length, true);
+  }
+
+  audio.addEventListener('ended', nextTrack);
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      document.getElementById('progress-fill').style.width = (audio.currentTime / audio.duration * 100) + '%';
+    }
+  });
+
+  function seekAudio(e) {
+    if (!audio.duration) return;
+    const rect = document.getElementById('progress-wrap').getBoundingClientRect();
+    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+  }
+
+  renderPlaylistsMosaic();
+
+
+  // --- 4. CONTROLS NACHIMBONG ---
+  let currentLsMode = 'SYNC';
+  let currentLsColorName = 'SKZ RED';
+
+  function setLsMode(mode) {
+    currentLsMode = mode;
+    const stage = document.getElementById('ls-stage');
+    stage.classList.remove('strobe', 'heartbeat');
+    if (mode === 'STROBE') stage.classList.add('strobe');
+    if (mode === 'HEARTBEAT') stage.classList.add('heartbeat');
+    document.getElementById('ls-status').textContent = `MODE: ${currentLsMode} • ${currentLsColorName}`;
+    document.getElementById('home-ls-mode').textContent = currentLsMode;
+  }
+
+  function setLsColor(hex, label) {
+    currentLsColorName = label;
+    const ring = document.getElementById('nb-ring');
+    const needle = document.getElementById('nb-needle');
+    const globe = document.getElementById('nb-globe');
+    const neck = document.getElementById('nb-neck');
+    ring.style.borderColor = hex;
+    ring.style.boxShadow = `0 0 30px ${hex}, inset 0 0 20px ${hex}`;
+    needle.style.background = hex;
+    globe.style.boxShadow = `0 0 50px ${hex}`;
+    neck.style.borderTopColor = hex;
+    document.getElementById('ls-status').textContent = `MODE: ${currentLsMode} • ${currentLsColorName}`;
+    document.getElementById('home-ls-color').textContent = currentLsColorName;
+  }
+
+  // --- 5. NAVEGACIÓ I COMPTE ENRERE ---
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const idx = ['home', 'music', 'lightstick', 'tour'].indexOf(id);
+      if (idx >= 0) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+    }
+  }
+
+  const concertDate = new Date("2027-07-24T19:30:00").getTime();
+  setInterval(() => {
+    const diff = concertDate - Date.now();
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('countdown').textContent = diff > 0 ? `Falten ${days} dies i ${hours} hores` : "¡És el dia del concert!";
+  }, 1000);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
 </body>
 </html>
+
